@@ -127,19 +127,19 @@ const lastAttendanceUpdateEL = document.getElementById("last-attendance-update")
 
 //local storage
 let attendanceData = {
-  EC101: { present: 0, absent: 0 },
-  EN101: { present: 0, absent: 0 },
-  MA121: { present: 0, absent: 0 },
-  CY101: { present: 0, absent: 0 },
-  MB101: { present: 0, absent: 0 },
-  CE101: { present: 0, absent: 0 },
-  CS121: { present: 0, absent: 0 },
-  EE101: { present: 0, absent: 0 },
+  EC101: { present: 3, absent: 0 },
+  EN101: { present: 3, absent: 0 },
+  MA121: { present: 6, absent: 0 },
+  CY101: { present: 6, absent: 0 },
+  MB101: { present: 3, absent: 0 },
+  CE101: { present: 3, absent: 0 },
+  CS121: { present: 4, absent: 0 },
+  EE101: { present: 5, absent: 0 },
 
   // labs (Group 3)
-  CS121LAB: { present: 0, absent: 0 },
-  CY102LAB: { present: 0, absent: 0 },
-  EE102LAB: { present: 0, absent: 0 }
+  CS121LAB: { present: 1, absent: 0 },
+  CY102LAB: { present: 2, absent: 0 },
+  EE102LAB: { present: 2, absent: 0 }
 };
 
 lastmarkedLecture = {
