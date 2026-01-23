@@ -111,7 +111,7 @@ const schedule = {
       },
       {
         lecture: "EE-101",
-        periods: [{ start: 15, end: 16 }]
+        periods: [{ start: 15, end:23 }] //extended for project work
       }
     ]
   }
@@ -122,52 +122,6 @@ const lectureEL = document.getElementById("current-lecture");
 const currentLectureListEL = document.getElementById("current-lecture-list");
 const presentBtn = document.getElementById("present-btn");
 const absentBtn = document.getElementById("absent-btn");
-
-//logics
-let currentLecture = getCurrentLecture();
-
-if (currentLecture) {
-    currentLectureListEL.innerHTML = `
-    <li>${currentLecture}</li>
-    <li>Day: ${getdayOfWeek(day)}</li>
-    <li>Hour: ${hour}:00 - ${hour + 1}:00</li>
-    `;
-} else {
-    lectureEL.innerHTML = "No lecture is currently scheduled.";
-}
-
-if (currentLecture && lastmarkedLecture.lecture === currentLecture && lastmarkedLecture.time === hour) {
-    if (lastmarkedLecture.status === "present") {
-        presentBtn.disabled = true;}
-    else if (lastmarkedLecture.status === "absent") {
-        absentBtn.disabled = true;
-    }
-}
-
-presentBtn.addEventListener("click", function() {
-    if (currentLecture) {
-        let lectureCode = currentLecture.split(" ")[0].replace("-", "");
-        markAttendance(lectureCode, "present");
-        alert(`Marked present for ${currentLecture}`);
-    } else {
-        alert("No lecture is currently scheduled.");
-    }
-});
-
-absentBtn.addEventListener("click", function() {
-    if (currentLecture) {
-        let lectureCode = currentLecture.split(" ")[0].replace("-", "");
-        markAttendance(lectureCode, "absent");
-        alert(`Marked absent for ${currentLecture}`);
-    } else {
-        alert("No lecture is currently scheduled.");
-    }
-});
-
-
-//load attendance data from local storage
-loadAttendanceData();
-
 
 //local storage
 let attendanceData = {
@@ -191,6 +145,65 @@ lastmarkedLecture = {
     time: null,
     status: null
 };
+
+//load attendance data from local storage
+loadAttendanceData();
+loadlastMarkedInfo();
+
+//logics
+let currentLecture = getCurrentLecture();
+
+if (currentLecture) {
+    currentLectureListEL.innerHTML = `
+    <li>${currentLecture}</li>
+    <li>Day: ${getdayOfWeek(day)}</li>
+    <li>Hour: ${hour}:00 - ${hour + 1}:00</li>
+    `;
+} else {
+    lectureEL.innerHTML = "No lecture is currently scheduled.";
+}
+
+if (currentLecture && lastmarkedLecture.lecture === currentLecture && lastmarkedLecture.time === hour) {
+    if (lastmarkedLecture.status === "present") {
+        presentBtn.disabled = true;
+        absentBtn.addEventListener("click", function() {
+            attendanceData[currentLecture.split(" ")[0].replace("-", "")].present -= 1;  
+        });
+    }
+    else if (lastmarkedLecture.status === "absent") {
+        absentBtn.disabled = true;
+        presentBtn.addEventListener("click", function() {
+            attendanceData[currentLecture.split(" ")[0].replace("-", "")].absent -= 1;  
+        });
+    }
+}
+
+
+presentBtn.addEventListener("click", function() {
+    if (currentLecture) {
+        let lectureCode = currentLecture.split(" ")[0].replace("-", "");
+        markAttendance(lectureCode, "present");
+        alert(`Marked present for ${currentLecture}`);
+        status = "present";
+        lastMarkedInfoUpdate();
+        reload();
+    } else {
+        alert("No lecture is currently scheduled.");
+    }
+});
+
+absentBtn.addEventListener("click", function() {
+    if (currentLecture) {
+        let lectureCode = currentLecture.split(" ")[0].replace("-", "");
+        markAttendance(lectureCode, "absent");
+        alert(`Marked absent for ${currentLecture}`);
+        status = "absent";
+        lastMarkedInfoUpdate();
+        reload();
+    } else {
+        alert("No lecture is currently scheduled.");
+    }
+});
 
 //fuctions
 function getTodaySchedule() {
@@ -257,4 +270,8 @@ function loadlastMarkedInfo() {
     if (data) {
         lastmarkedLecture = JSON.parse(data);
     }
+}
+
+function reload() {
+    location.reload();
 }
