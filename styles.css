@@ -1,0 +1,199 @@
+/* ====== RESET & BASE ====== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  color: #333;
+  padding: 20px;
+}
+
+/* ====== APP CONTAINER ====== */
+#app {
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* ====== CURRENT LECTURE ====== */
+#current-lecture {
+  background: #eef3ff;
+  border-left: 5px solid #4f6ef7;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+#current-lecture ul {
+  list-style: none;
+}
+
+#current-lecture li {
+  margin: 6px 0;
+  font-weight: 500;
+}
+
+/* ====== BUTTONS ====== */
+button {
+  padding: 10px 18px;
+  margin: 8px 6px 20px 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+#present-btn {
+  background: #2ecc71;
+  color: #fff;
+}
+
+#present-btn:hover {
+  background: #27ae60;
+}
+
+#absent-btn {
+  background: #e74c3c;
+  color: #fff;
+}
+
+#absent-btn:hover {
+  background: #c0392b;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ====== ATTENDANCE LIST ====== */
+#attendance-log {
+  margin-top: 20px;
+}
+
+#attendance-list {
+  list-style: none;
+}
+
+#attendance-list > li {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+#attendance-list ul {
+  list-style: none;
+  margin-top: 5px;
+}
+
+#attendance-list li li {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+/* ====== LAST UPDATE ====== */
+#last-attendance-update {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fff7e6;
+  border-left: 4px solid #f39c12;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ====== TIMETABLE ====== */
+#schedule {
+  max-width: 900px;
+  overflow-x: auto;
+  margin: 0 auto 30px auto;
+}
+
+#timetable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#timetable th,
+#timetable td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#timetable th {
+  background: #34495e;
+  color: #fff;
+  font-weight: 600;
+}
+
+#timetable td.day {
+  background: #ecf0f1;
+  font-weight: 600;
+}
+
+/* ====== LECTURE & LAB STYLES ====== */
+.lecture {
+  background: #dff0ff;
+  color: #1f4fd8;
+  font-weight: 600;
+  border-radius: 0px;
+}
+
+.lab {
+  background: #ffe6e6;
+  color: #b83232;
+  font-weight: 600;
+  border-radius: 0px;
+}
+
+/* ====== UPDATE BUTTON ====== */
+#update-attendance-data {
+  display: block;
+  margin: 0 auto;
+  background: #4f6ef7;
+  color: #fff;
+}
+
+#update-attendance-data:hover {
+  background: #3c56d4;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  #app {
+    padding: 18px;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  #timetable th,
+  #timetable td {
+    font-size: 12px;
+    padding: 6px;
+  }
+}

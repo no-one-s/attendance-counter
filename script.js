@@ -111,7 +111,7 @@ const schedule = {
       },
       {
         lecture: "EE-101",
-        periods: [{ start: 15, end:23 }] //extended for project work
+        periods: [{ start: 15, end:16 }]
       }
     ]
   }
