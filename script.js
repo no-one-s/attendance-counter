@@ -136,28 +136,34 @@ if (currentLecture) {
     lectureEL.innerHTML = "No lecture is currently scheduled.";
 }
 
-let buttonClicked = false;
+if (currentLecture && lastmarkedLecture.lecture === currentLecture && lastmarkedLecture.time === hour) {
+    if (lastmarkedLecture.status === "present") {
+        presentBtn.disabled = true;}
+    else if (lastmarkedLecture.status === "absent") {
+        absentBtn.disabled = true;
+    }
+}
+
 presentBtn.addEventListener("click", function() {
-    if (currentLecture && !buttonClicked) {
+    if (currentLecture) {
         let lectureCode = currentLecture.split(" ")[0].replace("-", "");
         markAttendance(lectureCode, "present");
         alert(`Marked present for ${currentLecture}`);
-        buttonClicked = true;
     } else {
         alert("No lecture is currently scheduled.");
     }
 });
 
 absentBtn.addEventListener("click", function() {
-    if (currentLecture && !buttonClicked) {
+    if (currentLecture) {
         let lectureCode = currentLecture.split(" ")[0].replace("-", "");
         markAttendance(lectureCode, "absent");
         alert(`Marked absent for ${currentLecture}`);
-        buttonClicked = true;
     } else {
         alert("No lecture is currently scheduled.");
     }
 });
+
 
 //load attendance data from local storage
 loadAttendanceData();
