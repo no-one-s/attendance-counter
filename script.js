@@ -123,6 +123,7 @@ const currentLectureListEL = document.getElementById("current-lecture-list");
 const presentBtn = document.getElementById("present-btn");
 const absentBtn = document.getElementById("absent-btn");
 const attendancelistEL = document.getElementById("attendance-list");
+const lastAttendanceUpdateEL = document.getElementById("last-attendance-update");
 
 //local storage
 let attendanceData = {
@@ -150,7 +151,10 @@ lastmarkedLecture = {
 //load attendance data from local storage
 loadAttendanceData();
 loadlastMarkedInfo();
+
+//initial display
 showattendance();
+showlastMarkedInfo();
 
 //logics
 let currentLecture = getCurrentLecture();
@@ -159,8 +163,9 @@ if (currentLecture) {
     currentLectureListEL.innerHTML = `
     <li>${currentLecture}</li>
     <li>Day: ${getdayOfWeek(day)}</li>
-    <li>Hour: ${hour}:00 - ${hour + 1}:00</li>
+    <li>Time: ${getCurrentLecturetime()}</li>
     `;
+
 } else {
     lectureEL.innerHTML = "No lecture is currently scheduled.";
 }
@@ -231,6 +236,20 @@ function getCurrentLecture() {
     return null;
 }
 
+function getCurrentLecturetime() {
+    let todaySchedule = getTodaySchedule();
+    if (todaySchedule) {
+        for (let subject of todaySchedule.subjects) {
+            for (let period of subject.periods) {
+                if (hour >= period.start && hour < period.end) {
+                    return `${period.start}:00 - ${period.end}:00`;
+                }
+            }
+        }
+    }
+    return null;
+}
+
 function markAttendance(lectureCode, status) {
     if (attendanceData[lectureCode]) {
         if (status === "present") {
@@ -282,9 +301,96 @@ function showattendance() {
     attendancelistEL.innerHTML = "";
     for (let lecture in attendanceData) {
         let li = document.createElement("li");
-        li.innerHTML = `${lecture}:\n
-        Present: ${attendanceData[lecture].present}
-        Absent: ${attendanceData[lecture].absent}`;
+        li.innerHTML = `<ul>${lecture}: <br>
+        <Li>Presents: ${attendanceData[lecture].present}</li>
+        <Li>Absents: ${attendanceData[lecture].absent}</li>
+        <Li>total classes: ${attendanceData[lecture].present + attendanceData[lecture].absent}</li>
+        <Li>presence percentage: ${attendanceData[lecture].present + attendanceData[lecture].absent === 0 ? 0 : ((attendanceData[lecture].present / (attendanceData[lecture].present + attendanceData[lecture].absent)) * 100).toFixed(2)}%</li>
+        </ul>`;
         attendancelistEL.appendChild(li);
     }
 }
+
+function showlastMarkedInfo() {
+    if (lastmarkedLecture.lecture) {
+        lastAttendanceUpdateEL.innerHTML = `Last marked lecture: ${lastmarkedLecture.lecture} at ${lastmarkedLecture.time}:00 as ${lastmarkedLecture.status}`;
+    } else {
+        lastAttendanceUpdateEL.innerHTML = "No attendance marked yet.";
+    }
+}
+
+
+
+
+
+//timetable generation
+
+const timeSlots = [9,10,11,12,13,14,15,16,17];
+
+const scheduleT = {
+  Monday: [
+    { name: "EC-101", start: 9, end: 10 },
+    { name: "EN-101", start: 10, end: 11 },
+    { name: "MA-121", start: 11, end: 12 },
+    { name: "CY-101", start: 12, end: 13 },
+    { name: "CS-121 L-3 Gr-1", start: 14, end: 16, lab: true }
+  ],
+  Tuesday: [
+    { name: "EC-101", start: 9, end: 10 },
+    { name: "EN-101", start: 10, end: 11 },
+    { name: "MA-121", start: 11, end: 12 },
+    { name: "CY-101", start: 12, end: 13 },
+    { name: "CS-121 LAB", start: 14, end: 16, lab: true }
+  ],
+  Wednesday: [
+    { name: "MA-121", start: 11, end: 12 },
+    { name: "CY-101", start: 12, end: 13 }
+  ],
+  Thursday: [
+    { name: "CE-101", start: 9, end: 10 },
+    { name: "CE-101 LAB", start: 10, end: 12, lab: true },
+    { name: "MB-101", start: 12, end: 13 },
+    { name: "CS-121", start: 14, end: 15 },
+    { name: "EE-101", start: 15, end: 16 }
+  ],
+  Friday: [
+    { name: "CY-102 LAB", start: 11, end: 13, lab: true },
+    { name: "CS-121", start: 14, end: 15 },
+    { name: "EE-101", start: 15, end: 16 }
+  ]
+};
+
+ const tbody = document.querySelector("#timetable tbody");
+
+for (const day in scheduleT) {
+  const row = document.createElement("tr");
+  const dayCell = document.createElement("td");
+  dayCell.textContent = day;
+  dayCell.className = "day";
+  row.appendChild(dayCell);
+
+  let currentTime = 9;
+
+  scheduleT[day].forEach(item => {
+    while (currentTime < item.start) {
+      row.appendChild(document.createElement("td"));
+      currentTime++;
+    }
+
+    const cell = document.createElement("td");
+    cell.colSpan = item.end - item.start;
+    cell.textContent = item.name;
+    cell.className = item.lab ? "lab" : "lecture";
+    row.appendChild(cell);
+
+    currentTime = item.end;
+  });
+
+  while (currentTime < 18) {
+    row.appendChild(document.createElement("td"));
+    currentTime++;
+  }
+
+  tbody.appendChild(row);
+}
+
