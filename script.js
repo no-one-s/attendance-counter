@@ -122,6 +122,7 @@ const lectureEL = document.getElementById("current-lecture");
 const currentLectureListEL = document.getElementById("current-lecture-list");
 const presentBtn = document.getElementById("present-btn");
 const absentBtn = document.getElementById("absent-btn");
+const attendancelistEL = document.getElementById("attendance-list");
 
 //local storage
 let attendanceData = {
@@ -149,6 +150,7 @@ lastmarkedLecture = {
 //load attendance data from local storage
 loadAttendanceData();
 loadlastMarkedInfo();
+showattendance();
 
 //logics
 let currentLecture = getCurrentLecture();
@@ -274,4 +276,15 @@ function loadlastMarkedInfo() {
 
 function reload() {
     location.reload();
+}
+
+function showattendance() {
+    attendancelistEL.innerHTML = "";
+    for (let lecture in attendanceData) {
+        let li = document.createElement("li");
+        li.innerHTML = `${lecture}:\n
+        Present: ${attendanceData[lecture].present}
+        Absent: ${attendanceData[lecture].absent}`;
+        attendancelistEL.appendChild(li);
+    }
 }
