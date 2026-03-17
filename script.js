@@ -36,7 +36,7 @@ const schedule = {
     subjects: [
       {
         lecture: "EC-101",
-        periods: [{ start: 9, end: 10 }]
+        periods: [{ start: 8, end: 10 }]
       },
       {
         lecture: "EN-101",
