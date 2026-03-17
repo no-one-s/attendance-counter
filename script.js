@@ -274,7 +274,7 @@ function getdayOfWeek(){
 function updateServerAttendance(courseCode, present, absent) {
     async function postData() {
         try {
-            const response = await fetch(`http://localhost:8000/attendance/${courseCode}`, {
+            const response = await fetch(`https://attendance-counter-z8jj.onrender.com/attendance/${courseCode}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -294,7 +294,7 @@ function updateServerAttendance(courseCode, present, absent) {
 function loadAttendanceData() {
     async function fetchData() {
         try {
-            const response = await fetch('http://localhost:8000/attendance');
+            const response = await fetch('https://attendance-counter-z8jj.onrender.com/attendance');
             if (!response.ok) {                
               throw new Error('Network response was not ok');
             }
