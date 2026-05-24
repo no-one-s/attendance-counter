@@ -123,6 +123,10 @@ const presentBtn = document.getElementById("present-btn");
 const absentBtn = document.getElementById("absent-btn");
 const attendancelistEL = document.getElementById("attendance-list");
 const lastAttendanceUpdateEL = document.getElementById("last-attendance-update");
+const courseCodeInput = document.getElementById("course-code");
+const extraPresentBtn = document.getElementById("extra-present-btn");
+const extraAbsentBtn = document.getElementById("extra-absent-btn");
+const extraClassStatus = document.getElementById("extra-class-status");
 
 //local storage
 let attendanceData = {
@@ -208,6 +212,21 @@ absentBtn.addEventListener("click", function() {
         reload();
     } else {
         alert("No lecture is currently scheduled.");
+    }
+});
+
+//extra class attendance handling
+extraPresentBtn.addEventListener("click", function() {
+    markExtraClassAttendance("present");
+});
+
+extraAbsentBtn.addEventListener("click", function() {
+    markExtraClassAttendance("absent");
+});
+
+courseCodeInput.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        markExtraClassAttendance("present");
     }
 });
 
@@ -349,6 +368,45 @@ function showlastMarkedInfo() {
     } else {
         lastAttendanceUpdateEL.innerHTML = "No attendance marked yet.";
     }
+}
+
+function markExtraClassAttendance(attendanceStatus) {
+    const courseCode = courseCodeInput.value.trim().toUpperCase();
+    
+    if (!courseCode) {
+        extraClassStatus.innerHTML = "<strong>Error:</strong> Please enter a course code.";
+        extraClassStatus.classList.add("show");
+        return;
+    }
+    
+    // Normalize course code (remove hyphens for storage)
+    const normalizedCode = courseCode.replace("-", "");
+    
+    // Initialize course if it doesn't exist
+    if (!attendanceData[normalizedCode]) {
+        attendanceData[normalizedCode] = { present: 0, absent: 0 };
+    }
+    
+    // Mark attendance
+    if (attendanceStatus === "present") {
+        attendanceData[normalizedCode].present += 1;
+        updateServerAttendance(normalizedCode, 1, 0);
+        extraClassStatus.innerHTML = `<strong>✓ Marked Present:</strong> ${courseCode}`;
+    } else if (attendanceStatus === "absent") {
+        attendanceData[normalizedCode].absent += 1;
+        updateServerAttendance(normalizedCode, 0, 1);
+        extraClassStatus.innerHTML = `<strong>✓ Marked Absent:</strong> ${courseCode}`;
+    }
+    
+    extraClassStatus.classList.add("show");
+    courseCodeInput.value = "";
+    courseCodeInput.focus();
+    showattendance();
+    
+    // Hide status message after 3 seconds
+    setTimeout(function() {
+        extraClassStatus.classList.remove("show");
+    }, 3000);
 }
 
 

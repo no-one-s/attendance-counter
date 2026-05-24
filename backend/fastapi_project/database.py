@@ -14,4 +14,4 @@ from supabase import create_client, Client
 SUPABASE_URL = "https://sconnftbhdkloiuiunbo.supabase.co"
 SUPABASE_KEY = "sb_publishable_7jY2mKUvl2Cepohk7V5WHA_1hPPXm9C"
 
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+supabasedb: Client = create_client(SUPABASE_URL, SUPABASE_KEY)

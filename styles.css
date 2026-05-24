@@ -98,6 +98,87 @@ button:disabled {
   margin-bottom: 12px;
 }
 
+/* ====== EXTRA CLASS SECTION ====== */
+#extra-class-section {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+#extra-class-section h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+#extra-class-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+#course-code {
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 200px;
+  transition: 0.2s ease;
+}
+
+#course-code:focus {
+  outline: none;
+  border-color: #4f6ef7;
+  box-shadow: 0 0 5px rgba(79, 110, 247, 0.3);
+}
+
+#extra-present-btn,
+#extra-absent-btn {
+  padding: 10px 18px;
+  margin: 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+#extra-present-btn {
+  background: #2ecc71;
+  color: #fff;
+}
+
+#extra-present-btn:hover {
+  background: #27ae60;
+}
+
+#extra-absent-btn {
+  background: #e74c3c;
+  color: #fff;
+}
+
+#extra-absent-btn:hover {
+  background: #c0392b;
+}
+
+#extra-class-status {
+  padding: 15px;
+  background: #eef3ff;
+  border-left: 5px solid #4f6ef7;
+  border-radius: 6px;
+  color: #2c3e50;
+  display: none;
+}
+
+#extra-class-status.show {
+  display: block;
+}
+
 #attendance-list ul {
   list-style: none;
   margin-top: 5px;

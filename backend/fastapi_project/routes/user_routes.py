@@ -15,7 +15,7 @@ attendance_data = {
     "EE101": {"present": 12, "absent": 1},
     "CS121LAB": {"present": 7, "absent": 0},
     "CY102LAB": {"present": 5, "absent": 0},
-    "EE102LAB": {"present": 5, "absent": 0},
+    "EE102LAB": {"present": 5, "absent": 0}
 }
 
 class AttendanceUpdate(BaseModel):
